@@ -119,7 +119,7 @@ for frac in FRACTIONS:
 # Stop the single CodeCarbon tracker
 tracker.stop()
 
-# 4. SAVE RESULTS (Mean ± Std)
+# 4. PRINT RESULTS (Mean ± Std)
 df_raw = pd.DataFrame(records)
 
 print(f"\n=== FULL DATASET (100%) RESULTS: MEAN ± STD ({N_RUNS} RUNS) ===")
