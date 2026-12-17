@@ -11,8 +11,6 @@ import tracemalloc
 from codecarbon import EmissionsTracker
 
 internet_firewall = fetch_openml(name="internet_firewall", version=1, as_frame=True)
-df = pd.DataFrame(data=internet_firewall.data, columns=internet_firewall.feature_names)
-df['target'] = internet_firewall.target
 
 X = internet_firewall.data #features
 y = (internet_firewall.target != 'allow').astype(int) #Binary target: 0 = allow, 1 = block (deny, drop, reset-both)
