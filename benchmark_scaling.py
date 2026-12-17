@@ -121,10 +121,6 @@ tracker.stop()
 
 # 4. SAVE RESULTS (Mean ± Std)
 df_raw = pd.DataFrame(records)
-df_raw.to_csv("scaling_results_raw.csv", index=False)
-
-summary = df_raw.groupby(["Model", "Fraction"]).agg(["mean", "std"]).reset_index()
-summary.to_csv("scaling_results_summary.csv", index=False)
 
 print(f"\n=== FULL DATASET (100%) RESULTS: MEAN ± STD ({N_RUNS} RUNS) ===")
 df_100 = df_raw[df_raw["Fraction"] == 100]
@@ -168,8 +164,7 @@ for ax, col, title, ylabel in plot_specs_1:
     ax.grid(True, linestyle="--", alpha=0.6)
     ax.legend()
 
-plt.tight_layout(rect=[0, 0, 1, 0.95])
-plt.savefig("scaling_time_ram.png", dpi=200)
+plt.tight_layout()
 
 # 2nd window: Energy & Performance
 fig2, axes2 = plt.subplots(2, 2, figsize=(12, 7.5))
@@ -196,7 +191,6 @@ for ax, col, title, ylabel in plot_specs_2:
     ax.grid(True, linestyle="--", alpha=0.6)
     ax.legend()
 
-plt.tight_layout(rect=[0, 0, 1, 0.95])
-plt.savefig("scaling_energy_perf.png", dpi=200)
+plt.tight_layout()
 
 plt.show()

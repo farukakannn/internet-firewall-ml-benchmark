@@ -41,7 +41,7 @@ tuning_grid = {
 }
 
 # CREATE 2x2 subplot grid for Hyperparameters
-fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+fig, axes = plt.subplots(2, 2, figsize=(11.5, 6))
 fig.suptitle("Random Forest Hyperparameter Tuning (internet_firewall)", fontsize=14)
 
 for ax, (param_name, values) in zip(axes.flat, tuning_grid.items()):
@@ -62,7 +62,7 @@ for ax, (param_name, values) in zip(axes.flat, tuning_grid.items()):
     ax.set_ylabel("Accuracy")
     ax.grid(True, linestyle="--", alpha=0.6)
 
-plt.tight_layout(rect=[0, 0, 1, 0.96])
+plt.tight_layout()
 
 # 3. TRAINING MEASUREMENTS
 train_tracker = EmissionsTracker(log_level="error", save_to_file=False)
